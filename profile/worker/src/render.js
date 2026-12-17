@@ -28,12 +28,13 @@ const ABOUT = {
   status: 'Open to intern / fresher roles',
 };
 
+// A short pick from the CV's tech stack; the portfolio has the full list.
 // [group, [[name, brand color or null for the text color]]]
 const STACK = [
-  ['frontend', [['Next.js', null], ['React', '#61dafb'], ['JavaScript', '#F7DF1E'], ['TypeScript', '#3178c6'],]],
-  ['backend', [['Spring Boot', '#6db33f'], ['Node.js', '#5fa04e']]],
-  ['database', [['MySQL', '#4479a1'], ['SQL Server', '#cc2927'], ['MongoDB', '#47a248'], ['Redis', '#ff4438']]],
-  ['tools', [['Docker', '#2496ed'], ['Git', '#f05032'], ['Claude code', '#D97757']]],
+  ['frontend', [['Next.js', null], ['React', '#61dafb'], ['JavaScript', '#f7df1e'], ['TypeScript', '#3178c6']]],
+  ['backend', [['Spring Boot', '#6db33f'], ['Node.js', '#5fa04e'], ['Express', null]]],
+  ['database', [['MySQL', '#4479a1'], ['SQL Server', '#cc2927'], ['Redis', '#ff4438']]],
+  ['tools', [['Git & GitHub', '#f05032'], ['Docker', '#2496ed'], ['Postman', '#ff6c37'], ['Claude Code', '#d97757']]],
 ];
 
 const CONTACT = [
