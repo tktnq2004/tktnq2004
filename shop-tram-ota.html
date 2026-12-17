@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trạm OTA · Shop · Nhật Quang</title>
-  <meta name="description" content="A hotel booking platform for Vietnam: map search, 360° room tours, card and bank-QR payments, and two back offices on one login.">
+  <meta name="description" content="A hotel booking platform for Vietnam with walk-through 360° hotel tours, map search and bank-QR payments.">
   <meta property="og:title" content="Trạm OTA · Shop · Nhật Quang">
-  <meta property="og:description" content="A hotel booking platform for Vietnam: map search, 360° room tours, card and bank-QR payments, and two back offices on one login.">
+  <meta property="og:description" content="A hotel booking platform for Vietnam with walk-through 360° hotel tours, map search and bank-QR payments.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/og.png">
+  <meta property="og:url" content="https://tktnq2004.github.io/tktnq2004/shop-tram-ota.html">
+  <meta property="og:image" content="https://tktnq2004.github.io/tktnq2004/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121a15" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -79,41 +83,39 @@
       <header class="post-head">
         <h1>Trạm OTA</h1>
         <ul class="tags after-title"><li>Team project</li></ul>
-        <p class="lead">A hotel booking platform for Vietnam with 360° room tours, map search and booking without an account. Built by a team of two; I wrote most of the Next.js frontend and several backend modules in Spring Boot.</p>
+        <p class="lead">A hotel booking platform for Vietnam with walk-through 360° hotel tours, map search and bank-QR payments. Built by a team of two: I made the 360° tour end to end, the Next.js proxy layer, the map search and the bank-QR checkout.</p>
         <div class="buy-actions">
           <a class="btn btn-ink" href="contact.html">Ask me about it <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-line" href="https://github.com/tktnq2004/Mini-OTA-Upgrade" rel="noopener">Frontend repo <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <a class="btn btn-line" href="https://github.com/tktnq2004/Mini-OTA-Upgrade/tree/presentation" rel="noopener">Frontend repo <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
           <!-- The backend repo (kyss18/Mini-OTA) is private; link it here if it becomes public. -->
         </div>
       </header>
-      <dl class="case-facts"><div><dt>My role</dt><dd>Frontend (66 of 78 commits), backend contributor (27 of 117)</dd></div><div><dt>Team</dt><dd>2 developers</dd></div><div><dt>Timeline</dt><dd>Jun 2026 – now</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Spring Boot 4, MySQL, Redis, Docker</dd></div></dl>
+      <dl class="case-facts"><div><dt>My role</dt><dd>Full-stack developer</dd></div><div><dt>Team</dt><dd>2 developers</dd></div><div><dt>Timeline</dt><dd>Jun 2026 – now</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Three.js, MapLibre, Spring Boot 4, MySQL, Cloudflare R2</dd></div></dl>
       <div class="sections">
       <section class="sec" id="s-overview" aria-labelledby="s-overview-h">
         <div class="sec-head"><h2 id="s-overview-h">overview</h2></div>
         <div class="case-content">
-          <p class="big">Guests search hotels by province or on a map, walk through rooms in 360° before they book, and pay by card or bank-transfer QR. Hotel owners run their own hotel from a partner portal; platform admins manage everything else.</p>
-          <p>It is a portfolio project, not a live business: the 400 hotels are seeded test data. The goal was a booking flow that works end to end, correctly and safely, with real payment providers.</p>
+          <p class="big">Guests find a hotel on the map, walk through it in 360° before they book, and pay by bank-transfer QR.</p>
+          <p>It is a portfolio project, not a live business: the hotels are test data. My teammate and I are now reworking how rooms are sold, so this page covers the parts that are stable today.</p>
         </div>
       </section>
       <section class="sec" id="s-what-it-does" aria-labelledby="s-what-it-does-h">
         <div class="sec-head"><h2 id="s-what-it-does-h">what it does</h2></div>
         <div class="case-content">
           <ul>
-            <li><strong>Search</strong> by province and ward, dates, guests, hotel name, or hotels near you.</li>
+            <li><strong>360° hotel tours.</strong> Guests walk along the floor and through doors, from the lobby up to each room, or jump to any area from a list.</li>
+            <li><strong>Tour editor.</strong> Place paths, doors and info points on a panorama, with undo, a map of the whole tour, a list of what is still missing and a preview as a guest.</li>
             <li><strong>Map search</strong> with MapLibre GL and MapTiler.</li>
-            <li><strong>Hotel and room pages</strong> with photos, room types, amenities and policies.</li>
-            <li><strong>360° tours</strong> of two demo hotels, from the lobby through every floor into each room.</li>
-            <li><strong>Checkout</strong>, then card (Stripe, with saved cards) or bank-transfer QR (SePay).</li>
-            <li><strong>Account</strong> pages with booking history, and a wishlist.</li>
-            <li><strong>Back offices</strong> for admins and hotel partners: hotels, room types, rooms, panoramas, discounts and roles, plus the 360° tour editor.</li>
+            <li><strong>Checkout</strong> with a bank-transfer QR code (SePay), confirmed by webhook, or by card (Stripe).</li>
+            <li><strong>Two languages</strong>, Vietnamese and English, in light and dark.</li>
           </ul>
           <!-- Screenshot slots: drop 1440x900 files with these names into assets/shots/; missing ones hide themselves. -->
           <div class="shots">
-            <figure data-shot><img src="assets/shots/hotels.webp" width="1440" height="900" alt="Search by province or ward, dates and guests."><figcaption>Search by province or ward, dates and guests.</figcaption></figure>
+            <figure data-shot><img src="assets/shots/tour.webp" width="1440" height="900" alt="Walking through a hotel in 360°."><figcaption>Walking through a hotel in 360°.</figcaption></figure>
             <figure data-shot><img src="assets/shots/map.webp" width="1440" height="900" alt="Map search with MapLibre GL and MapTiler."><figcaption>Map search with MapLibre GL and MapTiler.</figcaption></figure>
             <figure data-shot><img src="assets/shots/checkout.webp" width="1440" height="900" alt="Checkout, then card or bank-transfer QR."><figcaption>Checkout, then card or bank-transfer QR.</figcaption></figure>
-            <figure data-shot><img src="assets/shots/admin.webp" width="1440" height="900" alt="Back office: hotels, rooms, users, roles, discounts."><figcaption>Back office: hotels, rooms, users, roles, discounts.</figcaption></figure>
-            <figure data-shot class="span-2"><img src="assets/shots/editor.webp" width="1440" height="900" alt="The 360° tour editor: link panoramas with hotspots."><figcaption>The 360° tour editor: link panoramas with hotspots.</figcaption></figure>
+            <figure data-shot><img src="assets/shots/tour-map.webp" width="1440" height="900" alt="The map of a whole tour, floor by floor."><figcaption>The map of a whole tour, floor by floor.</figcaption></figure>
+            <figure data-shot class="span-2"><img src="assets/shots/editor.webp" width="1440" height="900" alt="The 360° tour editor: paths, doors and info points."><figcaption>The 360° tour editor: paths, doors and info points.</figcaption></figure>
           </div>
         </div>
       </section>
@@ -124,7 +126,7 @@
           <p>One <code>docker compose up</code> starts the web app, the API, MySQL and Redis. The web container sits on a separate network and cannot reach the database.</p>
           <figure class="figure">
           <div class="arch" role="img" aria-label="Browser pages call Next.js route-handler proxies, which call the Spring Boot REST API, which uses MySQL, Redis, Cloudflare R2, Stripe, SePay and email.">
-            <div class="arch-col"><span class="arch-label">Browser</span><div class="node"><b>Guest site</b><span>search, map, checkout</span></div><div class="node"><b>Back offices</b><span>/admin, /partner</span></div></div>
+            <div class="arch-col"><span class="arch-label">Browser</span><div class="node"><b>Guest site</b><span>search, map, checkout</span></div><div class="node"><b>Back office</b><span>hotels, tour editor</span></div></div>
             <div class="arch-col"><span class="arch-label">Next.js</span><div class="node key"><b>Proxy routes</b><span>/api/public, /account, /admin</span></div><div class="node"><b>httpOnly cookies</b><span>tokens stay server-side</span></div></div>
             <div class="arch-col"><span class="arch-label">Spring Boot</span><div class="node key"><b>REST /api/v1</b><span>JWT, permission checks</span></div><div class="node"><b>Scheduled jobs</b><span>expire unpaid bookings</span></div></div>
             <div class="arch-col"><span class="arch-label">Data, services</span><div class="node"><b>MySQL · Redis</b><span>data, cache</span></div><div class="node"><b>R2 · Stripe · SePay</b><span>files, payments</span></div></div>
@@ -136,49 +138,43 @@
       <section class="sec" id="s-my-part" aria-labelledby="s-my-part-h">
         <div class="sec-head"><h2 id="s-my-part-h">my part</h2></div>
         <div class="case-content">
+          <p>My teammate built the larger part of the API, including card payments, discounts, one-time-code login and hotel search.</p>
           <div class="split">
-            <div><h3>Frontend</h3><p class="who">most of it · 66 of 78 commits</p><ul>
-              <li>The booking flow from search to payment, in Vietnamese and English, light and dark.</li>
-              <li>Map search, hotel and room pages, account and wishlist.</li>
-              <li>The 360° tour viewer and editor, and the admin and partner back offices.</li>
-              <li>Discount management, and room types with their own amenities, capacity, rules and views.</li>
-              <li>The guest email check by one-time code before booking.</li>
-              <li>The proxy layer and cookie-based sessions.</li></ul></div>
-            <div><h3>Backend</h3><p class="who">with a teammate · 27 of 117 commits</p><ul>
-              <li>SePay bank-transfer payments.</li>
-              <li>The partner module and admin vs owner/staff permissions.</li>
-              <li>Room types owned by each hotel.</li>
-              <li>Panorama tours, and uploads to Cloudflare R2.</li>
-              <li>Login by one-time code, a 400-hotel seed and two demo hotels with full tours.</li></ul></div>
+            <div><h3>Frontend</h3><p class="who">most of it</p><ul>
+              <li>The 360° tour: walking, doors, scene transitions and the editor.</li>
+              <li>The proxy layer and cookie-based sessions.</li>
+              <li>Map search and the Vietnamese / English interface.</li>
+              <li>The checkout and bank-QR payment screens.</li>
+              <li>99 Vitest unit tests on tour, payment, booking and API proxy logic.</li></ul></div>
+            <div><h3>Backend</h3><p class="who">with a teammate</p><ul>
+              <li>The tour API: scenes, hotspots and the rules for linking them.</li>
+              <li>Direct uploads to Cloudflare R2 and their clean-up.</li>
+              <li>SePay payments: the QR request and the webhook that confirms them.</li></ul></div>
           </div>
         </div>
       </section>
       <section class="sec" id="s-problems-i-worked-through" aria-labelledby="s-problems-i-worked-through-h">
         <div class="sec-head"><h2 id="s-problems-i-worked-through-h">problems i worked through</h2></div>
         <div class="case-content">
-          <article class="story"><h3>Deleting a panorama without breaking the tour</h3><dl><dt>Problem</dt><dd>Hotspots link panoramas together. Deleting one photo could leave other rooms pointing at nothing, and leave orphan files in storage.</dd><dt>What I did</dt><dd>Made hotspots the lowest layer. Deleting a panorama that others link to returns <code>409</code> with the list of those hotspots; with <code>cascade=true</code> it removes exactly those. Link rules (a room's panorama may only link to the hotel or the same room) are checked on the server and filtered in the editor. Files on R2 are deleted in one batch, after the database transaction commits.</dd><dt>Result</dt><dd>A tour cannot end up with broken links, and deleting a room or a hotel cleans up its files.</dd></dl></article>
-          <article class="story"><h3>Bookings that only the guest can open</h3><dl><dt>Problem</dt><dd>The first guest flow let anyone view and pay a booking with its sequential id and the guest's email in the URL.</dd><dt>What I did</dt><dd>Designed a new flow: guests confirm their email with a one-time code first and get a guest account with its own tokens. Every booking request checks ownership, and history comes from the token alone.</dd><dt>Status</dt><dd>The frontend is done and the API is written up as a spec. On the backend, my teammate has added the one-time-code endpoints; the old lookup by id and email stays open until the rest of the spec is in.</dd></dl></article>
-          <article class="story"><h3>One login, two back offices</h3><dl><dt>Problem</dt><dd>Platform admins and hotel owners need very different tools. Two login systems would double the work and the bugs.</dd><dt>What I did</dt><dd>One login route sends each account to <code>/admin</code> or <code>/partner</code> from the hotel it belongs to, and each portal redirects accounts in the wrong place. Menus and buttons follow permissions, so owners and staff need no separate code.</dd><dt>Result</dt><dd>Both portals reuse the same CRUD endpoints, scoped by permission and hotel checks in the service layer.</dd></dl></article>
-          <article class="story"><h3>A payment amount counted twice</h3><dl><dt>Problem</dt><dd>For SePay bank transfers, multi-night stays were multiplied by the number of nights a second time, so the QR code asked for more than the booking cost.</dd><dt>What I did</dt><dd>Traced it to the payment request and the webhook matcher each recomputing the price. Both now read the amount stored on the booking, and the partner dashboard uses the same total.</dd><dt>Result</dt><dd>One source of truth for what a guest owes.</dd></dl></article>
+          <article class="story"><h3>Walking between two photos</h3><dl><dt>Problem</dt><dd>A tour is a set of still photos. Every link used to be the same round arrow, and the screen flashed black between scenes, so guests lost track of where they were going.</dd><dt>What I did</dt><dd>Links on the floor became walking arrows and links on a wall became doors. For a step, both panoramas are projected onto one simple box (floor, ceiling, walls), and a custom shader traces each pixel against it while the camera moves from the first spot to the second. The box is fitted to each pair of photos by comparing small copies of them from the midpoint.</dd><dt>Result</dt><dd>The floor slides past under the camera and one photo blends into the next, with no black frame. Objects that stick out from a wall still blur a little halfway.</dd></dl></article>
+          <article class="story"><h3>Deleting a panorama without breaking the tour</h3><dl><dt>Problem</dt><dd>Hotspots link panoramas together. Deleting one photo could leave other rooms pointing at nothing, and leave orphan files in storage.</dd><dt>What I did</dt><dd>Deleting a panorama that others link to returns <code>409</code> with the list of those hotspots; with <code>cascade=true</code> it removes exactly those. Link rules (a room's panorama may only link to a shared area or the same room) are checked on the server and filtered in the editor. Files on R2 are deleted in one batch, after the database transaction commits.</dd><dt>Result</dt><dd>A tour cannot end up with broken links, and deleting a room or a hotel cleans up its files.</dd></dl></article>
+          <article class="story"><h3>Tokens the page cannot read</h3><dl><dt>Problem</dt><dd>The API is a separate service. Calling it straight from the browser would put login tokens within reach of any script on the page, and a backend that is down would surface as a raw error.</dd><dt>What I did</dt><dd>Every call goes through Next.js route handlers, which keep the tokens in httpOnly cookies. Requests stop after 30 seconds; a timeout becomes a <code>504</code> and an unreachable backend a <code>502</code>, both in the same format the API uses for its own errors.</dd><dt>Result</dt><dd>Page scripts never see a token, and the interface reads every error the same way.</dd></dl></article>
+          <article class="story"><h3>A payment amount counted twice</h3><dl><dt>Problem</dt><dd>For SePay bank transfers, multi-night stays were multiplied by the number of nights a second time, so the QR code asked for more than the booking cost.</dd><dt>What I did</dt><dd>Traced it to the payment request and the webhook matcher each recomputing the price. Both now read the amount stored on the booking.</dd><dt>Result</dt><dd>One source of truth for what a guest owes.</dd></dl></article>
         </div>
       </section>
       <section class="sec" id="s-what-s-next" aria-labelledby="s-what-s-next-h">
         <div class="sec-head"><h2 id="s-what-s-next-h">what's next</h2></div>
         <div class="case-content">
           <ul>
-            <li><strong>Walk through a tour like Street View</strong> (in progress): the viewer works out from where a hotspot sits whether it is a step along the floor or a door, draws walking arrows on the floor in 3D, shows the room's type and price with a booking button, and blends one scene into the next without a black frame.</li>
-            <li><strong>Show discounts to guests.</strong> The backend now applies a hotel's discounts and stores the discounted price on each booking; the guest-side tags are next.</li>
-            <li><strong>Verify SePay webhooks</strong> with their HMAC signature, and store every bank transaction so a payment with a wrong reference can be matched by hand.</li>
-            <li><strong>Live payment status</strong> while the QR code is on screen.</li>
-            <li><strong>Finish the guest one-time-code flow</strong> on the backend.</li>
-            <li><strong>Staff roles per hotel</strong>, so owners can manage their own team.</li>
+            <li><strong>Sell by room type</strong> (in progress, with my teammate): the booking side is being rebuilt around types of room instead of single rooms.</li>
+            <li><strong>Walking on tours that hotels upload themselves</strong>: a tool to line up the direction of their photos.</li>
           </ul>
         </div>
       </section>
       </div>
       <section class="post-skills" aria-labelledby="h-used">
         <div class="sec-head"><h2 id="h-used" class="plain">built with</h2><a class="sec-more" href="blog.html">blog <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        <ul class="chips"><li><a href="blog.html#languages">TypeScript</a></li><li><a href="blog.html#languages">Java</a></li><li><a href="blog.html#languages">SQL</a></li><li><a href="blog.html#frontend">React</a></li><li><a href="blog.html#frontend">Next.js</a></li><li><a href="blog.html#backend">Spring Boot</a></li><li><a href="blog.html#backend">Spring Security</a></li><li><a href="blog.html#backend">JWT auth</a></li><li><a href="blog.html#databases">MySQL</a></li><li><a href="blog.html#databases">Redis</a></li><li><a href="blog.html#integrations">Stripe</a></li><li><a href="blog.html#integrations">SePay</a></li><li><a href="blog.html#integrations">MapLibre GL</a></li><li><a href="blog.html#integrations">Three.js</a></li><li><a href="blog.html#integrations">Cloudflare R2</a></li><li><a href="blog.html#tools">Git &amp; GitHub</a></li><li><a href="blog.html#tools">Docker</a></li><li><a href="blog.html#tools">Vitest</a></li></ul>
+        <ul class="chips"><li><a href="blog.html#languages">TypeScript</a></li><li><a href="blog.html#languages">Java</a></li><li><a href="blog.html#languages">SQL</a></li><li><a href="blog.html#frontend">React</a></li><li><a href="blog.html#frontend">Next.js</a></li><li><a href="blog.html#backend">Spring Boot</a></li><li><a href="blog.html#backend">Spring Security</a></li><li><a href="blog.html#backend">JWT auth</a></li><li><a href="blog.html#databases">MySQL</a></li><li><a href="blog.html#databases">Redis</a></li><li><a href="blog.html#integrations">SePay</a></li><li><a href="blog.html#integrations">MapLibre GL</a></li><li><a href="blog.html#integrations">Three.js</a></li><li><a href="blog.html#integrations">Cloudflare R2</a></li><li><a href="blog.html#tools">Git &amp; GitHub</a></li><li><a href="blog.html#tools">Docker</a></li><li>Vitest</li></ul>
       </section>
       <footer class="foot">
         <b>Quang</b>
