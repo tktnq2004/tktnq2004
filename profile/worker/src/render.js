@@ -39,7 +39,7 @@ const STACK = [
 
 const CONTACT = [
   { tag: 'email', value: EMAIL, sub: 'the fastest way to reach me' },
-  { tag: 'portfolio', value: 'Full portfolio', sub: `${USER}.github.io/${USER}` },
+  { tag: 'portfolio', value: 'Full portfolio', sub: `${USER}.github.io/${USER}`, link: true },
 ];
 
 // ---------------------------------------------------------------- theme
@@ -166,6 +166,13 @@ export const HEAD_COLS = [
   { id: 'about', x: 640, w: 100, action: 'open?tab=about', alt: 'about' },
   { id: 'stack', x: 740, w: 140, action: 'open?tab=stack', alt: 'tech stack' },
   { id: 'contact', x: 880, w: 120, action: 'open?tab=contact', alt: 'contact' },
+];
+// The page is cut in the gap between the two contact cards. The right half links
+// straight to the portfolio, whichever page is open, so the link never depends on
+// the saved state.
+export const PAGE_COLS = [
+  { id: 'left', x: 0, w: W / 2, alt: `${ABOUT.name}, ${ABOUT.role}. Open the tabs above for the tech stack and contact details.` },
+  { id: 'right', x: W / 2, w: W / 2, href: LIVE, alt: 'Open the full portfolio' },
 ];
 
 // ---------------------------------------------------------------- tab strip + toolbar
@@ -338,7 +345,8 @@ function contactPage() {
       `<rect x="${x + 0.5}" y="${y + 0.5}" width="${cw - 1}" height="100" rx="12" class="f-chip s-line" stroke-width="1"/>` +
       text(x + 20, y + 30, c.tag, { size: 12, cls: 'f-ink3', mono: true }) +
       text(x + 20, y + 60, c.value, { size: 16.5, bold: true }) +
-      text(x + 20, y + 82, c.sub, { size: 12.5, cls: 'f-ink2' }),
+      text(x + 20, y + 82, c.sub, { size: 12.5, cls: c.link ? 'f-acc' : 'f-ink2' }) +
+      (c.link ? `<path d="M${x + cw - 34} ${y + 34}l12-12M${x + cw - 32} ${y + 22}h10v10" fill="none" class="s-acc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ''),
     );
   }).join('');
   return (
@@ -393,13 +401,14 @@ export function apply(prev, action, now) {
 // ---------------------------------------------------------------- pieces
 
 export function renderTile(row, id, state, now) {
-  const cols = row === 'top' ? TOP_COLS : row === 'head' ? HEAD_COLS : null;
+  const cols = { top: TOP_COLS, head: HEAD_COLS, page: PAGE_COLS }[row];
   const col = cols && cols.find((c) => c.id === id);
   if (!col) return null;
-  const body = row === 'top' ? top(state, now) : head(state.active);
-  return svgDoc(col.w, row === 'top' ? TOP_H : HEAD_H, body, col.x);
+  const [h, body] = row === 'top' ? [TOP_H, top(state, now)] : row === 'head' ? [HEAD_H, head(state.active)] : [PAGE_H, page(state.active)];
+  return svgDoc(col.w, h, body, col.x);
 }
 
+// The whole page in one piece, for READMEs published before the page was cut.
 export const renderPage = (state) => svgDoc(W, PAGE_H, page(state.active));
 
 // The README markup for the browser. `base` is the Worker's address.
@@ -407,11 +416,13 @@ export function browserMarkup(base) {
   const pct = (w) => `${+((w / W) * 100).toFixed(2)}%`;
   const img = (src, w, alt) => `<img src="${base}/${src}" width="${pct(w)}" align="top" alt="${esc(alt)}">`;
   // <a name> keeps GitHub from wrapping a plain image in a link to itself.
-  const cell = (row, c) =>
-    c.action ? `<a href="${base}/${c.action}">${img(`${row}/${c.id}.svg`, c.w, c.alt)}</a>` : `<a name="${row}-${c.id}">${img(`${row}/${c.id}.svg`, c.w, '')}</a>`;
+  const cell = (row, c) => {
+    const href = c.href || (c.action && `${base}/${c.action}`);
+    return `<a ${href ? `href="${href}"` : `name="${row}-${c.id}"`}>${img(`${row}/${c.id}.svg`, c.w, c.alt || '')}</a>`;
+  };
   return [
     TOP_COLS.map((c) => cell('top', c)).join(''),
     HEAD_COLS.map((c) => cell('head', c)).join(''),
-    `<a name="page">${img('page.svg', W, `${ABOUT.name}, ${ABOUT.role}. Open the tabs above for the tech stack and contact details.`)}</a>`,
+    PAGE_COLS.map((c) => cell('page', c)).join(''),
   ].join('<br>\n');
 }

@@ -32,7 +32,7 @@ export async function handle(request, store, env = {}) {
   }
 
   const now = Date.now();
-  const tile = path.match(/^\/(top|head)\/(\w+)\.svg$/);
+  const tile = path.match(/^\/(top|head|page)\/(\w+)\.svg$/);
   if (tile) {
     const body = renderTile(tile[1], tile[2], await store.read(), now);
     if (body) return svg(body);
