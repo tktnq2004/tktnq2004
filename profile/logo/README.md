@@ -1,27 +1,26 @@
-# Wengg logo
+# Logo
 
-A cat peeking over the edge of a screen, paws on the edge: curious, playful, at home behind a monitor.
+A Q drawn as a ring with a short diagonal tail, on a rounded tile. It is the portfolio favicon (`assets/favicon.svg`), used the same way on the GitHub profile.
 
 | File | Use |
 |---|---|
-| `wengg-icon.svg` | Default: white cat on a sea-blue tile. Favicons, avatars, the profile tab and header. |
-| `wengg-sea.svg` | The mark alone in sea blue, on white or light backgrounds. |
-| `wengg-white.svg` | The mark alone in white, on dark or sea-blue backgrounds. |
-| `wengg-black.svg` | One-colour master (print, stamps, embossing). |
-| `wengg-small-black.svg` | Simplified drawing for 24 px and below (bigger eyes, tighter crop). `wengg-icon.svg` already uses it. |
+| `logo.svg` | Default, same as the favicon. Follows the viewer's theme: dark tile in light mode, light tile in dark mode. |
+| `logo-dark-tile.svg` | Dark tile, light Q. For light backgrounds, avatars and print. |
+| `logo-light-tile.svg` | Light tile, dark Q. For dark backgrounds. |
+| `mark-black.svg` | The Q alone in black, no tile (one-colour use). |
+| `mark-white.svg` | The Q alone in white, on dark or photo backgrounds. |
 
 ## Colours
 
-| Name | Hex | Use |
+| Theme | Tile | Q |
 |---|---|---|
-| Sea | `#3a9fdc` | The mark, the icon tile |
-| White | `#ffffff` | The cat on the tile, the eyes |
+| Light | `#171717` | `#fbfbfa` |
+| Dark | `#ededec` | `#111111` |
 
 ## Rules
 
-- Below 24 px, use the small drawing (`wengg-icon.svg` or `wengg-small-black.svg`), never the full one.
-- Keep clear space around the mark equal to the height of one ear.
-- The eyes are holes, not white paint: the mark works on any background colour.
-- Do not stretch, rotate, outline, add shadows or recolour the cat on the tile.
+- Drawn on a 32-unit grid: ring radius 7, tail from (18.5, 19) to (23.5, 24), stroke 2.6 with round ends, tile corner radius 7.
+- Keep clear space around the tile of at least a quarter of its width.
+- Do not stretch, rotate, outline, add shadows, or recolour outside the two pairs above.
 
-The profile browser draws the icon in code (`mark()` in `profile/worker/src/render.js`). Change both together.
+The profile browser draws the mark in code (`mark()` in `profile/worker/src/render.js`). Change both together.

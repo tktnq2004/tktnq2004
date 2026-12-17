@@ -51,15 +51,17 @@ const LIGHT = {
   ink: '#1f2328', ink2: '#59636e', ink3: '#6e7781', acc: '#4f46e5', ok: '#1a7f37', white: '#ffffff',
   kw: '#cf222e', str: '#0a3069', num: '#0550ae', fn: '#8250df',
   frame: '#c3ccd5', line: '#d8dee4', g1: '#4f46e5', g2: '#0891b2',
+  mark: '#171717', markInk: '#fbfbfa',
 };
 const DARK = {
   strip: '#010409', bar: '#1c2128', field: '#0d1117', win: '#151b23', chip: '#212830', code: '#0d1117',
   ink: '#f0f6fc', ink2: '#9198a1', ink3: '#848d97', acc: '#a5b4fc', ok: '#3fb950', white: '#ffffff',
   kw: '#ff7b72', str: '#a5d6ff', num: '#79c0ff', fn: '#d2a8ff',
   frame: '#3d444d', line: '#30363d', g1: '#6366f1', g2: '#06b6d4',
+  mark: '#ededec', markInk: '#111111',
 };
-const FILLS = ['strip', 'bar', 'field', 'win', 'chip', 'code', 'ink', 'ink2', 'ink3', 'acc', 'ok', 'white', 'kw', 'str', 'num', 'fn'];
-const STROKES = ['frame', 'line', 'acc', 'ink2', 'ink3'];
+const FILLS = ['strip', 'bar', 'field', 'win', 'chip', 'code', 'ink', 'ink2', 'ink3', 'acc', 'ok', 'white', 'kw', 'str', 'num', 'fn', 'mark'];
+const STROKES = ['frame', 'line', 'acc', 'ink2', 'ink3', 'markInk'];
 const palette = (c) =>
   FILLS.map((k) => `.f-${k}{fill:${c[k]}}`).join('') +
   STROKES.map((k) => `.s-${k}{stroke:${c[k]}}`).join('') +
@@ -116,20 +118,15 @@ export function text(x, y, str, { size = 15, cls = 'f-ink', bold = false, mono =
 
 const gradient = `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient>`;
 
-// The Wengg mark: a cat peeking over the edge of a screen, white on a sea-blue
-// tile. Same colours in light and dark. Masters live in profile/logo/.
-export const SEA = '#3a9fdc';
-// The small-size cut (16-unit grid): head, ears, eye holes, desk with two paws.
-const CAT_SMALL =
-  'M4 11V7.5A4 4 0 0 1 12 7.5V11ZM4 8V2.6Q4.2 1.5 5.1 2.2L7.6 5ZM12 8L8.4 5L10.9 2.2Q11.8 1.5 12 2.6Z' +
-  'M6 7V9H7V7ZM9 7V9H10V7Z' +
-  'M0 12Q0 11 0.8 11A1.2 1.2 0 0 1 3.2 11H12.8A1.2 1.2 0 0 1 15.2 11Q16 11 16 12V14Q16 15 15 15H1Q0 15 0 14Z';
+// The mark: the portfolio favicon (assets/favicon.svg), a Q drawn as a ring and
+// a short tail on a rounded tile. Dark tile in light mode, light tile in dark
+// mode. Drawn on its own 32-unit grid; masters live in profile/logo/.
+const MARK_Q = 'M15.5 8.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14ZM18.5 19l5 5';
 export function mark(x, y, s) {
-  const k = s / 256;
-  const t = `translate(${+(x + 48.64 * k).toFixed(3)} ${+(y + 44.04 * k).toFixed(3)}) scale(${+(9.92 * k).toFixed(4)})`;
   return (
-    `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${+(s * 0.225).toFixed(2)}" fill="${SEA}"/>` +
-    `<path transform="${t}" fill="#fff" d="${CAT_SMALL}"/>`
+    `<g transform="translate(${x} ${y}) scale(${+(s / 32).toFixed(4)})">` +
+    `<rect width="32" height="32" rx="7" class="f-mark"/>` +
+    `<path d="${MARK_Q}" fill="none" class="s-markInk" stroke-width="2.6" stroke-linecap="round"/></g>`
   );
 }
 
@@ -236,7 +233,7 @@ function head(active) {
     const lw = tw(label, 14.5);
     return (
       text(x, 36, label, { size: 14.5, cls: on ? 'f-ink' : 'f-ink2', anchor: 'middle' }) +
-      (on ? `<rect x="${x - lw / 2}" y="45" width="${lw}" height="2.5" rx="1.25" fill="${SEA}"/>` : '')
+      (on ? `<rect x="${x - lw / 2}" y="45" width="${lw}" height="2.5" rx="1.25" class="f-ink"/>` : '')
     );
   }).join('');
   return (
