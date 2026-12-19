@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trạm OTA · Shop · Nhật Quang</title>
-  <meta name="description" content="A hotel booking platform for Vietnam with walk-through 360° hotel tours, map search and bank-QR payments.">
+  <meta name="description" content="A hotel booking platform for Vietnam where guests walk through a hotel online before they pay.">
   <meta property="og:title" content="Trạm OTA · Shop · Nhật Quang">
-  <meta property="og:description" content="A hotel booking platform for Vietnam with walk-through 360° hotel tours, map search and bank-QR payments.">
+  <meta property="og:description" content="A hotel booking platform for Vietnam where guests walk through a hotel online before they pay.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tktnq2004.github.io/tktnq2004/shop-tram-ota.html">
   <meta property="og:image" content="https://tktnq2004.github.io/tktnq2004/assets/og.png">
@@ -83,7 +83,7 @@
       <header class="post-head">
         <h1>Trạm OTA</h1>
         <ul class="tags after-title"><li>Team project</li></ul>
-        <p class="lead">A hotel booking platform for Vietnam with walk-through 360° hotel tours, map search and bank-QR payments. Built by a team of two: I made the 360° tour end to end, the Next.js proxy layer, the map search and the bank-QR checkout.</p>
+        <p class="lead">A hotel booking platform for Vietnam where guests walk through a hotel online before they pay. Built by a team of two: I made the 360° tour end to end, the Next.js proxy layer, the map search and the bank-QR checkout.</p>
         <div class="buy-actions">
           <a class="btn btn-ink" href="contact.html">Ask me about it <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-line" href="https://github.com/tktnq2004/Mini-OTA-Upgrade" rel="noopener">Frontend repo <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
@@ -103,9 +103,10 @@
         <div class="sec-head"><h2 id="s-what-it-does-h">what it does</h2></div>
         <div class="case-content">
           <ul>
-            <li><strong>360° hotel tours.</strong> Guests walk along the floor and through doors, from the lobby up to each room, or jump to any area from a list.</li>
+            <li><strong>360° hotel tours.</strong> Guests walk along the floor and through doors, from the lobby up to each room, or jump to any area from a list. The two demo hotels have 20 rooms and 89 linked panoramas.</li>
             <li><strong>Tour editor.</strong> Place paths, doors and info points on a panorama, with undo, a map of the whole tour, a list of what is still missing and a preview as a guest.</li>
-            <li><strong>Map search</strong> with MapLibre GL and MapTiler.</li>
+            <li><strong>Map search</strong> with MapLibre GL and MapTiler: guests compare prices by location. Built with 500 sample hotels across all 34 provinces of Vietnam.</li>
+            <li><strong>Booking.</strong> Families and groups can book several rooms at once. The best discount is applied to each night automatically, and dates already taken are blocked to prevent double booking.</li>
             <li><strong>Checkout</strong> with a bank-transfer QR code (SePay), confirmed by webhook, or by card (Stripe).</li>
             <li><strong>Two languages</strong>, Vietnamese and English, in light and dark.</li>
           </ul>
@@ -122,7 +123,8 @@
       <section class="sec" id="s-architecture" aria-labelledby="s-architecture-h">
         <div class="sec-head"><h2 id="s-architecture-h">architecture</h2></div>
         <div class="case-content">
-          <p>The browser never talks to the API directly. Every request goes through route handlers in the Next.js server, which hold the tokens in httpOnly cookies, so page scripts never see them.</p>
+          <p>The browser never talks to the API directly. Every request goes through route handlers in the Next.js server, which hold the tokens in httpOnly cookies, so page scripts never see them. When a login expires, the proxy renews it.</p>
+          <p>My teammate and I designed the system together: 27 MySQL tables and 135 REST endpoints in Spring Boot. On the web app I wrote 98 Vitest tests for pricing, payment and tour logic.</p>
           <p>One <code>docker compose up</code> starts the web app, the API, MySQL and Redis. The web container sits on a separate network and cannot reach the database.</p>
           <figure class="figure">
           <div class="arch" role="img" aria-label="Browser pages call Next.js route-handler proxies, which call the Spring Boot REST API, which uses MySQL, Redis, Cloudflare R2, Stripe, SePay and email.">
