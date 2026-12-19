@@ -24,7 +24,7 @@ const ABOUT = {
   hello: "hello, world — I'm",
   name: 'Trần Khương Trung Nhật Quang',
   role: 'Full-stack Developer · Ho Chi Minh City',
-  bio: 'I build web apps end to end, from the database schema to the last button.',
+  bio: 'React and Next.js interfaces, REST APIs in Spring Boot and Express, and SQL databases.',
   status: 'Open to intern / fresher roles',
 };
 
@@ -330,7 +330,7 @@ function stackPage() {
     }
     return step(r + 2, s);
   }).join('');
-  return title('Tech stack', 'What I use to build web apps, front to back.') + rows;
+  return title('Tech stack', 'Web apps, front to back.') + rows;
 }
 
 function contactPage() {

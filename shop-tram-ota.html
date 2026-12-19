@@ -83,20 +83,20 @@
       <header class="post-head">
         <h1>Trạm OTA</h1>
         <ul class="tags after-title"><li>Team project</li></ul>
-        <p class="lead">A hotel booking platform for Vietnam where guests walk through a hotel online before they pay. Built by a team of two: I made the 360° tour end to end, the Next.js proxy layer, the map search and the bank-QR checkout.</p>
+        <p class="lead">A hotel booking platform for Vietnam where guests walk through a hotel online before they pay. Built by a team of two. My part: the 360° tour end to end, the Next.js proxy layer, the map search and the bank-QR checkout.</p>
         <div class="buy-actions">
           <a class="btn btn-ink" href="contact.html">Ask me about it <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-line" href="https://github.com/tktnq2004/Mini-OTA-Upgrade" rel="noopener">Frontend repo <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
           <!-- The backend repo (kyss18/Mini-OTA) is private; link it here if it becomes public. -->
         </div>
       </header>
-      <dl class="case-facts"><div><dt>My role</dt><dd>Full-stack developer</dd></div><div><dt>Team</dt><dd>2 developers</dd></div><div><dt>Timeline</dt><dd>Jun 2026 – now</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Three.js, MapLibre, Spring Boot 4, MySQL, Cloudflare R2</dd></div></dl>
+      <dl class="case-facts"><div><dt>Role</dt><dd>Full-stack developer</dd></div><div><dt>Team</dt><dd>2 developers</dd></div><div><dt>Timeline</dt><dd>Jun 2026 – now</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Three.js, MapLibre, Spring Boot 4, MySQL, Cloudflare R2</dd></div></dl>
       <div class="sections">
       <section class="sec" id="s-overview" aria-labelledby="s-overview-h">
         <div class="sec-head"><h2 id="s-overview-h">overview</h2></div>
         <div class="case-content">
           <p class="big">Guests find a hotel on the map, walk through it in 360° before they book, and pay by bank-transfer QR.</p>
-          <p>It is a portfolio project, not a live business: the hotels are test data. My teammate and I are now reworking how rooms are sold, so this page covers the parts that are stable today.</p>
+          <p>Portfolio project, not a live business: the hotels are test data. Room sales are being reworked, so only the stable parts are covered here.</p>
         </div>
       </section>
       <section class="sec" id="s-what-it-does" aria-labelledby="s-what-it-does-h">
@@ -124,7 +124,7 @@
         <div class="sec-head"><h2 id="s-architecture-h">architecture</h2></div>
         <div class="case-content">
           <p>The browser never talks to the API directly. Every request goes through route handlers in the Next.js server, which hold the tokens in httpOnly cookies, so page scripts never see them. When a login expires, the proxy renews it.</p>
-          <p>My teammate and I designed the system together: 27 MySQL tables and 135 REST endpoints in Spring Boot. On the web app I wrote 98 Vitest tests for pricing, payment and tour logic.</p>
+          <p>Backend: 27 MySQL tables and 135 REST endpoints in Spring Boot.</p>
           <p>One <code>docker compose up</code> starts the web app, the API, MySQL and Redis. The web container sits on a separate network and cannot reach the database.</p>
           <figure class="figure">
           <div class="arch" role="img" aria-label="Browser pages call Next.js route-handler proxies, which call the Spring Boot REST API, which uses MySQL, Redis, Cloudflare R2, Stripe, SePay and email.">
@@ -140,14 +140,14 @@
       <section class="sec" id="s-my-part" aria-labelledby="s-my-part-h">
         <div class="sec-head"><h2 id="s-my-part-h">my part</h2></div>
         <div class="case-content">
-          <p>My teammate built the larger part of the API, including card payments, discounts, one-time-code login and hotel search.</p>
+          <p>Most of the API is a teammate's work, including card payments, discounts, one-time-code login and hotel search.</p>
           <div class="split">
             <div><h3>Frontend</h3><p class="who">most of it</p><ul>
               <li>The 360° tour: walking, doors, scene transitions and the editor.</li>
               <li>The proxy layer and cookie-based sessions.</li>
               <li>Map search and the Vietnamese / English interface.</li>
               <li>The checkout and bank-QR payment screens.</li></ul></div>
-            <div><h3>Backend</h3><p class="who">with a teammate</p><ul>
+            <div><h3>Backend</h3><p class="who">part of it</p><ul>
               <li>The tour API: scenes, hotspots and the rules for linking them.</li>
               <li>Direct uploads to Cloudflare R2 and their clean-up.</li>
               <li>SePay payments: the QR request and the webhook that confirms them.</li></ul></div>
@@ -155,19 +155,19 @@
         </div>
       </section>
       <section class="sec" id="s-problems-i-worked-through" aria-labelledby="s-problems-i-worked-through-h">
-        <div class="sec-head"><h2 id="s-problems-i-worked-through-h">problems i worked through</h2></div>
+        <div class="sec-head"><h2 id="s-problems-i-worked-through-h">problems solved</h2></div>
         <div class="case-content">
-          <article class="story"><h3>Walking between two photos</h3><dl><dt>Problem</dt><dd>A tour is a set of still photos. Every link used to be the same round arrow, and the screen flashed black between scenes, so guests lost track of where they were going.</dd><dt>What I did</dt><dd>Links on the floor became walking arrows and links on a wall became doors. For a step, both panoramas are projected onto one simple box (floor, ceiling, walls), and a custom shader traces each pixel against it while the camera moves from the first spot to the second. The box is fitted to each pair of photos by comparing small copies of them from the midpoint.</dd><dt>Result</dt><dd>The floor slides past under the camera and one photo blends into the next, with no black frame. Objects that stick out from a wall still blur a little halfway.</dd></dl></article>
-          <article class="story"><h3>Deleting a panorama without breaking the tour</h3><dl><dt>Problem</dt><dd>Hotspots link panoramas together. Deleting one photo could leave other rooms pointing at nothing, and leave orphan files in storage.</dd><dt>What I did</dt><dd>Deleting a panorama that others link to returns <code>409</code> with the list of those hotspots; with <code>cascade=true</code> it removes exactly those. Link rules (a room's panorama may only link to a shared area or the same room) are checked on the server and filtered in the editor. Files on R2 are deleted in one batch, after the database transaction commits.</dd><dt>Result</dt><dd>A tour cannot end up with broken links, and deleting a room or a hotel cleans up its files.</dd></dl></article>
-          <article class="story"><h3>Tokens the page cannot read</h3><dl><dt>Problem</dt><dd>The API is a separate service. Calling it straight from the browser would put login tokens within reach of any script on the page, and a backend that is down would surface as a raw error.</dd><dt>What I did</dt><dd>Every call goes through Next.js route handlers, which keep the tokens in httpOnly cookies. Requests stop after 30 seconds; a timeout becomes a <code>504</code> and an unreachable backend a <code>502</code>, both in the same format the API uses for its own errors.</dd><dt>Result</dt><dd>Page scripts never see a token, and the interface reads every error the same way.</dd></dl></article>
-          <article class="story"><h3>A payment amount counted twice</h3><dl><dt>Problem</dt><dd>For SePay bank transfers, multi-night stays were multiplied by the number of nights a second time, so the QR code asked for more than the booking cost.</dd><dt>What I did</dt><dd>Traced it to the payment request and the webhook matcher each recomputing the price. Both now read the amount stored on the booking.</dd><dt>Result</dt><dd>One source of truth for what a guest owes.</dd></dl></article>
+          <article class="story"><h3>Walking between two photos</h3><dl><dt>Problem</dt><dd>A tour is a set of still photos. Every link used to be the same round arrow, and the screen flashed black between scenes, so guests lost track of where they were going.</dd><dt>Solution</dt><dd>Links on the floor became walking arrows and links on a wall became doors. For a step, both panoramas are projected onto one simple box (floor, ceiling, walls), and a custom shader traces each pixel against it while the camera moves from the first spot to the second. The box is fitted to each pair of photos by comparing small copies of them from the midpoint.</dd><dt>Result</dt><dd>The floor slides past under the camera and one photo blends into the next, with no black frame. Objects that stick out from a wall still blur a little halfway.</dd></dl></article>
+          <article class="story"><h3>Deleting a panorama without breaking the tour</h3><dl><dt>Problem</dt><dd>Hotspots link panoramas together. Deleting one photo could leave other rooms pointing at nothing, and leave orphan files in storage.</dd><dt>Solution</dt><dd>Deleting a panorama that others link to returns <code>409</code> with the list of those hotspots; with <code>cascade=true</code> it removes exactly those. Link rules (a room's panorama may only link to a shared area or the same room) are checked on the server and filtered in the editor. Files on R2 are deleted in one batch, after the database transaction commits.</dd><dt>Result</dt><dd>A tour cannot end up with broken links, and deleting a room or a hotel cleans up its files.</dd></dl></article>
+          <article class="story"><h3>Tokens the page cannot read</h3><dl><dt>Problem</dt><dd>The API is a separate service. Calling it straight from the browser would put login tokens within reach of any script on the page, and a backend that is down would surface as a raw error.</dd><dt>Solution</dt><dd>Every call goes through Next.js route handlers, which keep the tokens in httpOnly cookies. Requests stop after 30 seconds; a timeout becomes a <code>504</code> and an unreachable backend a <code>502</code>, both in the same format the API uses for its own errors.</dd><dt>Result</dt><dd>Page scripts never see a token, and the interface reads every error the same way.</dd></dl></article>
+          <article class="story"><h3>A payment amount counted twice</h3><dl><dt>Problem</dt><dd>For SePay bank transfers, multi-night stays were multiplied by the number of nights a second time, so the QR code asked for more than the booking cost.</dd><dt>Solution</dt><dd>Traced it to the payment request and the webhook matcher each recomputing the price. Both now read the amount stored on the booking.</dd><dt>Result</dt><dd>One source of truth for what a guest owes.</dd></dl></article>
         </div>
       </section>
       <section class="sec" id="s-what-s-next" aria-labelledby="s-what-s-next-h">
         <div class="sec-head"><h2 id="s-what-s-next-h">what's next</h2></div>
         <div class="case-content">
           <ul>
-            <li><strong>Sell by room type</strong> (in progress, with my teammate): the booking side is being rebuilt around types of room instead of single rooms.</li>
+            <li><strong>Sell by room type</strong> (in progress): the booking side is being rebuilt around types of room instead of single rooms.</li>
             <li><strong>Walking on tours that hotels upload themselves</strong>: a tool to line up the direction of their photos.</li>
           </ul>
         </div>
