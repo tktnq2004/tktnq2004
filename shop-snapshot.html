@@ -113,7 +113,7 @@
       <section class="sec" id="s-architecture" aria-labelledby="s-architecture-h">
         <div class="sec-head"><h2 id="s-architecture-h">architecture</h2></div>
         <div class="case-content">
-          <p>Expo Go cannot load custom native code, but it ships a WebView. The person is cut out by MediaPipe models (segmentation, face and 33 body landmarks) running in a hidden WebView, so one code path works on both iOS and Android. The models, about 42 MB at pinned versions, are downloaded once and kept on the phone.</p>
+          <p>Expo Go cannot load custom native code, but it ships a WebView. The person is cut out by MediaPipe models (segmentation, face and 33 body landmarks) running in a hidden WebView, so one code path works on both iOS and Android. The models, about 43.5 MB at pinned versions, are downloaded once and kept on the phone.</p>
           <p>The outline is drawn from vector contours with Skia, so thickness and colour change on the next frame. Gestures run on the UI thread with Gesture Handler and Reanimated; nothing calls <code>setState</code> while a finger is moving. Segmentation sits behind one <code>Segmenter</code> interface, so a later build can swap in Apple Vision or ML Kit without touching the rest.</p>
           <p>More than 230 Jest tests cover the logic and run in GitHub Actions. What a test cannot see, such as how a gesture feels, is checked on the phone with a written test sheet for each phase.</p>
           <figure class="figure">
