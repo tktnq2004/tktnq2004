@@ -283,7 +283,7 @@ function aboutPage() {
   const lines = [
     [0, ['kw', 'const '], ['fn', 'tktnq2004'], ['ink2', ' = {']],
     [2, ['ink', 'role'], ['ink2', ': '], ['str', "'full-stack developer'"], ['ink2', ',']],
-    [2, ['ink', 'address'], ['ink2', ': '], ['str', `"Long Binh, 9 district"`], ['ink2', ',']],
+    [2, ['ink', 'address'], ['ink2', ': '], ['str', `"Long Phuoc, HCMC"`], ['ink2', ',']],
     [2, ['ink', 'stack'], ['ink2', ': ['], ['str', "'Next.js'"], ['ink2', ', '], ['str', "'Spring Boot'"], ['ink2', '],']],
     [2, ['ink', 'openTo'], ['ink2', ': '], ['str', "'intern / fresher'"], ['ink2', ',']],
     [0, ['ink2', '};']],
